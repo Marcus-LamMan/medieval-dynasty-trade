@@ -127,7 +127,7 @@ medieval-dynasty-trade/
 
 ### 数据规则与计算边界
 
-- 初始资料来源不限，优先以 Wiki 为准，也可汇集其他来源。尽可能记录来源；对缺失、矛盾和需判断内容显式标记待处理，不将其冒充为已确认数据。
+- 初始资料来源不限，优先以 pindrop.gg 为准，也可汇集其他来源。尽可能记录来源；对缺失、矛盾和需判断内容显式标记待处理，不将其冒充为已确认数据。
 - 配方以游戏中的完整制作批次记录。保留多产物、产出数量大于 1、多个产物、多个可选生产建筑及工具耐久消耗；不同材料组合或不同产出方案按独立配方记录。常见且明确的配方差异分别记录；其他替代方案标记待处理。
 - 允许配方材料为部分物品，例如一桶奶按消耗 1/10 处理；一桶水等类似情形可采用相同规则，若发现例外再由项目所有者确认。
 - 工具耐久消耗纳入配方资料；工具材质和耐久可能影响成本，需有选择工具类型/材质的能力。工具自身制作成本与耐久消耗造成循环时，可在开发中探讨终止节点或循环结算规则；无可靠结果时标记待处理。
@@ -141,16 +141,18 @@ medieval-dynasty-trade/
 
 1. **初始数据整理**：整理和导入可追溯的网上草稿数据，建立待处理标记，支持项目所有者后续核对修正。
 
+   （本批配方层 `buildings` 一律填写空数组，建筑信息记在物品层 `buildings`；建筑信息仅从物品描述提取，不推断、不标记 `missing`。本批与通用规则中“保留多个可选生产建筑”不冲突，配方建筑分类能力待后续阶段实现。）
+
    #### 草稿字段清单
 
-   每条草稿记录对应一个物品，至少包含以下字段。草稿只保存 wiki 使用的英文原名；抓取阶段不做翻译，不在草稿中加入中文字段或 translation 相关标记。中文翻译由后续独立文件 `server/data/name-map.json` 承担，结构为键=英文原名、值=中文；该文件属于后续独立任务，本阶段不创建。
+   每条草稿记录对应一个物品，至少包含以下字段。草稿只保存 pindrop.gg 使用的英文原名；抓取阶段不做翻译，不在草稿中加入中文字段或 translation 相关标记。中文翻译由后续独立文件 `server/data/name-map.json` 承担，结构为键=英文原名、值=中文；该文件属于后续独立任务，本阶段不创建。
 
    - `item_name`：物品英文原名。
    - `base_price`：基础价格，单位为 coin；无法确认时留空并标记缺失，不得猜测。
-   - `source`：来源名称及可定位信息（例如 Wiki 页面标题和 URL）；没有来源时留空并标记缺失。
+   - `source`：来源名称及可定位信息（例如 pindrop.gg 页面标题和 URL）；没有来源时留空并标记缺失。
    - `weight`：重量；来源未提供时留空。暂不列为必需字段，待全量抓取后统计缺失率再决定是否升级为必需。
    - `recipes`：配方列表；来源未提供时为空数组。每条配方使用下述固定结构。
-   - `buildings`：所属建筑名称列表；来源未提供时为空数组。
+   - `buildings`：物品描述明确提及的建筑名称列表；仅从物品描述提取，不推断物品“所属”建筑。物品描述未提及建筑时留空数组，不标记 `missing`。配方层面的 `buildings` 一律为空数组，不从配方页填写。
    - `review`：待处理标记，结构见“待处理标记”章节。
 
    #### 草稿落盘位置与格式
@@ -161,7 +163,7 @@ medieval-dynasty-trade/
    {
      "item_name": "Iron Ore",
      "base_price": 17.0,
-     "source": { "name": "Wiki 页面标题", "url": "https://真实访问过的页面地址" },
+     "source": { "name": "pindrop.gg 页面标题", "url": "https://pindrop.gg/真实访问过的页面地址" },
      "weight": null,
      "recipes": [],
      "buildings": [],
@@ -171,13 +173,15 @@ medieval-dynasty-trade/
 
    #### `recipes` 结构
 
-   每条配方记录使用固定结构：`recipe_type`（必填字符串，取值为 `villager` 或 `player_gather`）、`ingredients`（数组，每项为 `{ "item_name": "英文原名", "quantity": 数值 }`）、`outputs`（数组，每项为 `{ "item_name": "英文原名", "quantity": 数值 }`）、`buildings`（数组）、`tool`（字符串，可省略）、`tool_cost`（数值，可省略）、`unlock_tech`（字符串，可省略）、`source_urls`（数组，至少包含物品页 URL）。配方材料和产物数量按 wiki 页面逐项记录。配方页成功打开时，其 URL 也加入 `source_urls`。
+   每条配方记录使用固定结构：`recipe_type`（必填字符串，取值为 `villager` 或 `player_gather`）、`ingredients`（数组，每项为 `{ "item_name": "英文原名", "quantity": 数值 }`）、`outputs`（数组，每项为 `{ "item_name": "英文原名", "quantity": 数值或 null }`）、`buildings`（数组，始终为空数组）、`tool`（字符串，可省略）、`tool_cost`（数值，可省略）、`unlock_tech`（字符串，可省略）、`source_urls`（数组，至少包含物品页 URL）。配方材料和产物数量按 pindrop.gg 页面逐项记录。配方页成功打开时，其 URL 也加入 `source_urls`。
 
-   `unlock_tech` 仅在 wiki 明确记录科技条件时写入字符串；页面明确无科技或无值时省略整个键，不写 `null`。`tool` 和 `tool_cost` 可用于玩家采集配方，不以这两个字段是否存在来判断配方类型。不得使用 `variant` 字段，也不得以其他字段隐式区分有工具/无工具变体。
+   `outputs.quantity` 按配方页记录：页面标题或正文标明 `(makes N)` 时填写 `N`；未标明 `(makes N)` 时默认填写 `1`。唯一例外是配方正文完全没有列出该产物，例如配方只写了 `2×Flax`、未列出 Flax Stalk；此时仍将该产物记录在 `outputs` 中，`quantity` 填 `null`，并在该产物所属物品的 `review.flags` 加 `missing`，在 `review.note` 写明配方正文未列出该产物及数量。
 
-   `recipe_type` 为 `villager` 时，`buildings` 必须非空；为空时在所属物品的 `review.flags` 加 `missing`。`recipe_type` 为 `player_gather` 时，`buildings` 必须为空数组；非空时加 `conflict`。
+   `unlock_tech` 仅在 pindrop.gg 页面明确记录科技条件时写入字符串；页面明确无科技或无值时省略整个键，不写 `null`。`tool` 和 `tool_cost` 可用于玩家采集配方，不以这两个字段是否存在来判断配方类型。不得使用 `variant` 字段，也不得以其他字段隐式区分有工具/无工具变体。
 
-   多产物配方在每个产物物品的 `recipes` 中分别保存完整配方副本，不抽离独立配方库，也不使用 `recipe_id` 引用。草稿阶段允许这种冗余。例如 `recipe-flaxgrain.html` 同时产出 Flax Seed 和 Flax Stalk，两个物品各存一条完整配方：
+   本批暂不区分采集配方与工作者配方，一律默认 `villager`；`player_gather` 枚举值保留但本批不使用，后续精修阶段再识别并修正。本批所有配方的 `buildings` 一律填写空数组，不因 `recipe_type` 对该字段增加 `missing` 或 `conflict` 标记。物品描述明确提及的建筑填写在物品层 `buildings` 中；物品描述未提及建筑时留空数组，不推断。
+
+   多产物配方在每个产物物品的 `recipes` 中分别保存完整配方副本，不抽离独立配方库，也不使用 `recipe_id` 引用。草稿阶段允许这种冗余。（以下示例来自旧数据源 medievaldynastywiki.com，保留作历史参考；本批数据以 pindrop.gg 为准，示例中的数量、URL 和建筑分级不作为本批校验依据。）例如 `recipe-flaxgrain.html` 同时产出 Flax Seed 和 Flax Stalk，两个物品各存一条完整配方：
 
    ```json
    {
@@ -201,13 +205,13 @@ medieval-dynasty-trade/
 
    每条记录使用 `review.status`（`pending` 或 `reviewed`）、`review.flags` 和 `review.note`。`flags` 可包含以下类型，具体问题写入 `note`：
 
-   - `missing`：仅用于计划定义的必需草稿字段 `item_name`、`base_price`、`source` 缺失，或 `recipe_type` 为 `villager` 时 `buildings` 为空；记录缺失字段名，不得以推测值补齐。`weight` 不是必需字段，缺失不标记 `missing`；翻译状态也不属于草稿字段，不标记。
+   - `missing`：用于计划定义的必需草稿字段 `item_name`、`base_price`、`source` 缺失，或配方正文完全未列出某个产物、该产物的 `outputs.quantity` 因此为 `null`；记录缺失字段名或产物数量，并在该产物所属物品的 `review.flags` 加 `missing`，不得以推测值补齐。物品描述未提及建筑时留空数组，不标记 `missing`。`weight` 不是必需字段，缺失不标记 `missing`；翻译状态也不属于草稿字段，不标记。
    - `conflict`：`recipe_type` 为 `player_gather` 但 `buildings` 非空，或多个来源对同一字段给出不一致值；记录各来源及其对应值，保留差异供核对。
-   - `special_case`：配方页打开失败导致字段未确认、使用排除法推断而非直接读到的值，或其他无法直接归一的情况；在 note 中描述情况和来源依据。翻译状态不进入 review，翻译由 `name-map.json` 承担。
+   - `special_case`：pindrop.gg 页面打开失败导致字段未确认、使用排除法推断而非直接读到的值，或其他无法直接归一的情况；在 note 中描述情况和来源依据。翻译状态不进入 review，翻译由 `name-map.json` 承担。
 
    一条记录可同时有多个 flag。尚未处理的记录保留在草稿中，导入或后续使用不得因其 `pending` 状态而整体阻断；具体无法可靠使用的字段或配方单独跳过并保留待处理说明。
 
-   示例：Fish Meat 的 Roach 配方页 `https://medievaldynastywiki.com/en/recipe-fish-roach.html` 打开失败时，配方仍保留在 Fish Meat 的 `recipes` 中；`ingredients` 和 `outputs` 取自 `https://medievaldynastywiki.com/en/item-fish.html` 的汇总行，`tool`、`tool_cost` 和 `buildings` 未确认，不得推断补齐。Fish Meat 记录的 `review` 标记 `special_case`，并在 `note` 写明“配方页打开失败，字段未确认”。
+   （以下示例来自旧数据源 medievaldynastywiki.com，保留作历史参考；本批数据以 pindrop.gg 为准，示例中的数量、URL 和建筑分级不作为本批校验依据。）示例：Fish Meat 的 Roach 配方页 `https://medievaldynastywiki.com/en/recipe-fish-roach.html` 打开失败时，配方仍保留在 Fish Meat 的 `recipes` 中；`ingredients` 和 `outputs` 取自 `https://medievaldynastywiki.com/en/item-fish.html` 的汇总行，`tool`、`tool_cost` 和 `buildings` 未确认，不得推断补齐。Fish Meat 记录的 `review` 标记 `special_case`，并在 `note` 写明“配方页打开失败，字段未确认”。
 
    #### `unlock_tech` 裁决
 
