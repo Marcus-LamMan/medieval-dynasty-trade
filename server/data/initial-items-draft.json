@@ -213,4 +213,106 @@
     "buildings": [],
     "review": { "status": "pending", "flags": [], "note": "" }
   }
+,
+  {
+    "item_name": "Clay Vial",
+    "base_price": 0.8,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 0.2,
+    "recipes": [{ "recipe_type": "villager", "ingredients": [{ "item_name": "Clay", "quantity": 1 }], "outputs": [{ "item_name": "Clay Vial", "quantity": 1 }], "buildings": [], "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] }],
+    "buildings": ["Workshop"],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Fine Tunic",
+    "base_price": 550,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 0.5,
+    "recipes": [{ "recipe_type": "villager", "ingredients": [{ "item_name": "Wool Fabric", "quantity": 1 }, { "item_name": "Leather", "quantity": 2 }, { "item_name": "Linen Thread", "quantity": 3 }], "outputs": [{ "item_name": "Fine Tunic", "quantity": 1 }], "buildings": [], "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] }],
+    "buildings": ["Sewing Hut"],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Basic Hat",
+    "base_price": 160,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 0.2,
+    "recipes": [{ "recipe_type": "villager", "ingredients": [{ "item_name": "Straw", "quantity": 20 }, { "item_name": "Linen Fabric", "quantity": 1 }], "outputs": [{ "item_name": "Basic Hat", "quantity": 1 }], "buildings": [], "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] }],
+    "buildings": ["Sewing Hut"],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Fish Meat",
+    "base_price": 10,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 0.2,
+    "recipes": [
+      { "recipe_type": "villager", "ingredients": [{ "item_name": "Roach", "quantity": 1 }], "outputs": [{ "item_name": "Fish Meat", "quantity": 1 }], "buildings": [], "tool": "Knife", "tool_cost": 2, "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] },
+      { "recipe_type": "villager", "ingredients": [{ "item_name": "Perch", "quantity": 1 }], "outputs": [{ "item_name": "Fish Meat", "quantity": 4 }], "buildings": [], "tool": "Knife", "tool_cost": 2, "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] },
+      { "recipe_type": "villager", "ingredients": [{ "item_name": "Pike", "quantity": 1 }], "outputs": [{ "item_name": "Fish Meat", "quantity": 7 }], "buildings": [], "tool": "Knife", "tool_cost": 2, "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] },
+      { "recipe_type": "villager", "ingredients": [], "outputs": [{ "item_name": "Fish Meat", "quantity": 1 }], "buildings": [], "tool": "Fishing Spear", "tool_cost": 0.3, "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] }
+    ],
+    "buildings": ["Fishing Hut"],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Roasted Fish Meat",
+    "base_price": 19,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 0.2,
+    "recipes": [
+      { "recipe_type": "villager", "ingredients": [{ "item_name": "Fish Meat", "quantity": 1 }], "outputs": [{ "item_name": "Roasted Fish Meat", "quantity": 1 }], "buildings": [], "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] },
+      { "recipe_type": "villager", "ingredients": [{ "item_name": "Salted Fish Meat", "quantity": 1 }], "outputs": [{ "item_name": "Roasted Fish Meat", "quantity": 1 }], "buildings": [], "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] },
+      { "recipe_type": "villager", "ingredients": [{ "item_name": "Perch", "quantity": 1 }], "outputs": [{ "item_name": "Roasted Fish Meat", "quantity": 4 }], "buildings": [], "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] },
+      { "recipe_type": "villager", "ingredients": [{ "item_name": "Pike", "quantity": 1 }], "outputs": [{ "item_name": "Roasted Fish Meat", "quantity": 7 }], "buildings": [], "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] },
+      { "recipe_type": "villager", "ingredients": [{ "item_name": "Roach", "quantity": 1 }], "outputs": [{ "item_name": "Roasted Fish Meat", "quantity": 1 }], "buildings": [], "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] }
+    ],
+    "buildings": [],
+    "review": { "status": "pending", "flags": [], "note": "Campfires 和 Grates 为产出设施而非建筑，按规则不纳入 item.buildings。" }
+  },
+  {
+    "item_name": "Salted Fish Meat",
+    "base_price": 23,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 0.2,
+    "recipes": [{ "recipe_type": "villager", "ingredients": [{ "item_name": "Fish Meat", "quantity": 10 }, { "item_name": "Salt", "quantity": 1 }], "outputs": [{ "item_name": "Salted Fish Meat", "quantity": 10 }], "buildings": [], "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] }],
+    "buildings": ["Hunting Lodge", "Fishing Hut"],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Quark",
+    "base_price": 17,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 0.2,
+    "recipes": [{ "recipe_type": "villager", "ingredients": [{ "item_name": "Bucket of Soured Milk", "quantity": 1 }], "outputs": [{ "item_name": "Quark", "quantity": 1 }], "buildings": [], "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] }],
+    "buildings": ["Kitchen"],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Copper Bar",
+    "base_price": 28,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 1,
+    "recipes": [{ "recipe_type": "villager", "ingredients": [{ "item_name": "Copper Ore", "quantity": 1 }], "outputs": [{ "item_name": "Copper Bar", "quantity": 1 }], "buildings": [], "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] }],
+    "buildings": ["Smithy"],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Bronze Bar",
+    "base_price": 140,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 2,
+    "recipes": [{ "recipe_type": "villager", "ingredients": [{ "item_name": "Copper Bar", "quantity": 1 }, { "item_name": "Tin Bar", "quantity": 1 }], "outputs": [{ "item_name": "Bronze Bar", "quantity": 1 }], "buildings": [], "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] }],
+    "buildings": ["Smithy"],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Iron Arrow",
+    "base_price": 50,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 0.03,
+    "recipes": [{ "recipe_type": "villager", "ingredients": [{ "item_name": "Stick", "quantity": 10 }, { "item_name": "Iron Bar", "quantity": 2 }, { "item_name": "Feather", "quantity": 10 }], "outputs": [{ "item_name": "Iron Arrow", "quantity": 10 }], "buildings": [], "tool": "Hammer", "tool_cost": 5, "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"] }],
+    "buildings": ["Smithy"],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  }
 ]
