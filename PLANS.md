@@ -152,7 +152,7 @@ medieval-dynasty-trade/
    - `source`：来源名称及可定位信息（例如 pindrop.gg 页面标题和 URL）；没有来源时留空并标记缺失。
    - `weight`：重量；来源未提供时留空。暂不列为必需字段，待全量抓取后统计缺失率再决定是否升级为必需。
    - `recipes`：配方列表；来源未提供时为空数组。每条配方使用下述固定结构。
-   - `buildings`：物品描述明确提及的建筑名称列表；仅从物品描述提取，不推断物品“所属”建筑。只从描述中表示“产出/获取”的短语提取建筑，例如 “Mined from ...”（矿点不是建筑）、“Crafted from ... on/in the [Building]”、“Harvested ...”、“Made at/in the [Building]” 等。忽略表示“用途”的描述，例如 “Can be used for ...”、“Can be smelted into ...”、“Used in ...” 以及任何以 “used for / used to / can be used” 开头的描述；这些描述中提到的建筑一律不提取。物品描述未提及产出/获取建筑时留空数组，不标记 `missing`。配方层面的 `buildings` 一律为空数组，不从配方页填写。例：Salt 的 `buildings` 应为 `[]`，不是 `["Hunting Lodge", "Fishing Hut"]`；Iron Ore 应为 `[]`，不是 `["Smithy"]`。
+   - `buildings`：物品描述明确提及的建筑名称列表；仅从物品描述提取，不推断物品“所属”建筑。只从描述中表示“产出/获取”的短语提取建筑，例如 “Mined from ...”（矿点不是建筑）、“Crafted from ... on/in the [Building]”、“Harvested ...”、“Made at/in the [Building]” 等。忽略表示“用途”的描述，例如 “Can be used for ...”、“Can be smelted into ...”、“Used in ...” 以及任何以 “used for / used to / can be used” 开头的描述；这些描述中提到的建筑一律不提取。物品描述未提及产出/获取建筑时留空数组，不标记 `missing`。产出设施（如 Campfires、Grates、Drying Rack 等非建筑类生产设施）不计入 `item.buildings`，可在 `review.note` 标注该物品的产出设施。配方层面的 `buildings` 一律为空数组，不从配方页填写。例：Salt 的 `buildings` 应为 `[]`，不是 `["Hunting Lodge", "Fishing Hut"]`；Iron Ore 应为 `[]`，不是 `["Smithy"]`；Roasted Fish Meat 的 `item.buildings` 应为 `[]`，并在 `review.note` 标注“Campfires 和 Grates 为产出设施而非建筑”。
    - `review`：待处理标记，结构见“待处理标记”章节。
 
    #### 草稿落盘位置与格式
