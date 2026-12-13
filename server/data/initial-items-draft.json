@@ -1,0 +1,216 @@
+[
+  {
+    "item_name": "Straw",
+    "base_price": 0.1,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 0.04,
+    "recipes": [
+      {
+        "recipe_type": "villager",
+        "ingredients": [{ "item_name": "Wheat", "quantity": 7 }],
+        "outputs": [{ "item_name": "Wheat Grain", "quantity": 10 }, { "item_name": "Straw", "quantity": null }],
+        "buildings": [],
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      },
+      {
+        "recipe_type": "villager",
+        "ingredients": [{ "item_name": "Oat", "quantity": 7 }],
+        "outputs": [{ "item_name": "Oat Grain", "quantity": 14 }, { "item_name": "Straw", "quantity": null }],
+        "buildings": [],
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      },
+      {
+        "recipe_type": "villager",
+        "ingredients": [{ "item_name": "Rye", "quantity": 7 }],
+        "outputs": [{ "item_name": "Rye Grain", "quantity": 14 }, { "item_name": "Straw", "quantity": null }],
+        "buildings": [],
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      },
+      {
+        "recipe_type": "villager",
+        "ingredients": [],
+        "outputs": [{ "item_name": "Straw", "quantity": 1 }],
+        "buildings": [],
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      }
+    ],
+    "buildings": ["Barn"],
+    "review": { "status": "pending", "flags": ["missing"], "note": "Wheat Grain、Oat Grain、Rye Grain 配方正文未列出 Straw 产出及数量。" }
+  },
+  {
+    "item_name": "Log",
+    "base_price": 1,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 2,
+    "recipes": [
+      {
+        "recipe_type": "villager",
+        "ingredients": [],
+        "outputs": [{ "item_name": "Log", "quantity": 1 }],
+        "buildings": [],
+        "tool": "Axe",
+        "tool_cost": 2,
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      }
+    ],
+    "buildings": [],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Stick",
+    "base_price": 0.3,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 0.1,
+    "recipes": [
+      {
+        "recipe_type": "villager",
+        "ingredients": [],
+        "outputs": [{ "item_name": "Stick", "quantity": 1 }],
+        "buildings": [],
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      }
+    ],
+    "buildings": [],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Stone",
+    "base_price": 0.4,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 1,
+    "recipes": [
+      {
+        "recipe_type": "villager",
+        "ingredients": [],
+        "outputs": [{ "item_name": "Stone", "quantity": 1 }],
+        "buildings": [],
+        "tool": "Pickaxe",
+        "tool_cost": 2,
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      },
+      {
+        "recipe_type": "villager",
+        "ingredients": [],
+        "outputs": [{ "item_name": "Stone", "quantity": 1 }],
+        "buildings": [],
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      }
+    ],
+    "buildings": [],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Clay",
+    "base_price": 0.4,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 0.5,
+    "recipes": [
+      {
+        "recipe_type": "villager",
+        "ingredients": [],
+        "outputs": [{ "item_name": "Clay", "quantity": 1 }],
+        "buildings": [],
+        "tool": "Shovel",
+        "tool_cost": 1,
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      }
+    ],
+    "buildings": [],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Limestone",
+    "base_price": 2,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 1,
+    "recipes": [
+      {
+        "recipe_type": "villager",
+        "ingredients": [],
+        "outputs": [{ "item_name": "Limestone", "quantity": 1 }],
+        "buildings": [],
+        "tool": "Pickaxe",
+        "tool_cost": 2,
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      }
+    ],
+    "buildings": [],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Salt",
+    "base_price": 7,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 0.4,
+    "recipes": [
+      {
+        "recipe_type": "villager",
+        "ingredients": [],
+        "outputs": [{ "item_name": "Salt", "quantity": 1 }],
+        "buildings": [],
+        "tool": "Pickaxe",
+        "tool_cost": 2,
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      }
+    ],
+    "buildings": [],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Copper Ore",
+    "base_price": 7,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 1,
+    "recipes": [
+      {
+        "recipe_type": "villager",
+        "ingredients": [],
+        "outputs": [{ "item_name": "Copper Ore", "quantity": 1 }],
+        "buildings": [],
+        "tool": "Pickaxe",
+        "tool_cost": 2,
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      }
+    ],
+    "buildings": [],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Tin Ore",
+    "base_price": 8,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 1,
+    "recipes": [
+      {
+        "recipe_type": "villager",
+        "ingredients": [],
+        "outputs": [{ "item_name": "Tin Ore", "quantity": 1 }],
+        "buildings": [],
+        "tool": "Pickaxe",
+        "tool_cost": 2,
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      }
+    ],
+    "buildings": [],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  },
+  {
+    "item_name": "Iron Ore",
+    "base_price": 17,
+    "source": { "name": "Medieval Dynasty Items: Stats, Prices, Vendors and Recipes", "url": "https://pindrop.gg/medieval-dynasty/items" },
+    "weight": 1,
+    "recipes": [
+      {
+        "recipe_type": "villager",
+        "ingredients": [],
+        "outputs": [{ "item_name": "Iron Ore", "quantity": 1 }],
+        "buildings": [],
+        "tool": "Pickaxe",
+        "tool_cost": 2,
+        "source_urls": ["https://pindrop.gg/medieval-dynasty/items", "https://pindrop.gg/medieval-dynasty/crafting"]
+      }
+    ],
+    "buildings": [],
+    "review": { "status": "pending", "flags": [], "note": "" }
+  }
+]
