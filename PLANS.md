@@ -113,7 +113,7 @@ medieval-dynasty-trade/
 - 配方表显示成品、完整配方材料（名称、数量、单价成本）、总成本、售价和利润；支持直接编辑成品名称、材料名称与数量，也可在单条配方编辑窗口中维护配方。配方和物品的增删改应简便，配方至少支持按利润排序。
 - 物品表显示名称、基础价格，并可直接编辑名称与基础价格。买入价和卖出价由基础价格及所选 Barter 等级计算。
 - 提供切换项，决定材料物品是否允许按制作成本作为来源；启用时递归比较购买与制作成本并取较低者。另提供切换项，允许将零材料成本物品的售价作为其他配方中的材料成本。
-- 提供可导入的网上初始资料草稿，至少包含物品名称、基础价格，以及来源可得时的重量、配方和所属建筑。缺失、冲突或特殊情况需充分记录并标记为待处理；未处理记录可保留，不阻止使用。
+- 提供可导入的网上初始资料草稿，至少包含物品 ID、物品名称、基础价格，以及来源可得时的重量、配方和所属建筑。`item_id` 必须存在且全局唯一；`item_name` 允许重复，不作为物品唯一键。缺失、冲突或特殊情况需充分记录并标记为待处理；未处理记录可保留，不阻止使用。
 - 能手动修正导入资料，并以游戏内数据作为最终确认依据。
 
 ### 暂缓范围
@@ -145,9 +145,10 @@ medieval-dynasty-trade/
 
    #### 草稿字段清单
 
-   每条草稿记录对应一个物品，至少包含以下字段。草稿只保存 pindrop.gg 使用的英文原名；抓取阶段不做翻译，不在草稿中加入中文字段或 translation 相关标记。中文翻译由后续独立文件 `server/data/name-map.json` 承担，结构为键=英文原名、值=中文；该文件属于后续独立任务，本阶段不创建。
+   每条草稿记录对应一个物品，至少包含以下字段。不同 `item_id` 即使 `item_name` 相同也对应不同记录。草稿只保存 pindrop.gg 使用的英文原名；抓取阶段不做翻译，不在草稿中加入中文字段或 translation 相关标记。中文翻译由后续独立文件 `server/data/name-map.json` 承担，结构为键=英文原名、值=中文；同名物品共用同一中文翻译，键按 `item_name` 不按 `item_id`。该文件属于后续独立任务，本阶段不创建。
 
-   - `item_name`：物品英文原名。
+   - `item_id`：必需，字符串，取值来自 items.htm 中对应 `<li>` 的 `id` 属性原样（含 `e-` 前缀，如 `e-WoodenBadgerFigurineCoop`、`e-WoodenDeerFigurine_Sold`）。`item_id` 全局唯一，是物品的唯一键。
+   - `item_name`：物品英文原名，允许重复。items.htm 上存在同名不同物品（如 Wooden Badger Figurine 的普通版与 Coop 版），以 `item_id` 区分，不用 `item_name` 做唯一键。
    - `base_price`：基础价格，单位为 coin；无法确认时留空并标记缺失，不得猜测。
    - `source`：来源名称及可定位信息（例如 pindrop.gg 页面标题和 URL）；没有来源时留空并标记缺失。
    - `weight`：重量；来源未提供时留空。暂不列为必需字段，待全量抓取后统计缺失率再决定是否升级为必需。
@@ -161,6 +162,7 @@ medieval-dynasty-trade/
 
    ```json
    {
+     "item_id": "e-OreIron",
      "item_name": "Iron Ore",
      "base_price": 17.0,
      "source": { "name": "pindrop.gg 页面标题", "url": "https://pindrop.gg/真实访问过的页面地址" },
@@ -174,6 +176,8 @@ medieval-dynasty-trade/
    #### `recipes` 结构
 
    每条配方记录使用固定结构：`recipe_type`（必填字符串，取值为 `villager` 或 `player_gather`）、`ingredients`（数组，每项为 `{ "item_name": "英文原名", "quantity": 数值 }`）、`outputs`（数组，每项为 `{ "item_name": "英文原名", "quantity": 数值或 null }`）、`buildings`（数组，始终为空数组）、`tool`（字符串，可省略）、`tool_cost`（数值，可省略）、`time`（数值，可省略）、`skill_reward`（对象，可省略，结构 `{ "skill": "英文技能名", "value": 数值 }`）、`unlock_tech`（字符串，可省略）、`source_urls`（数组，至少包含物品页 URL）。配方材料和产物数量按 pindrop.gg 页面逐项记录。配方页成功打开时，其 URL 也加入 `source_urls`。
+
+   `recipes` 内的 `ingredients[].item_name` 和 `outputs[].item_name` 仍按物品名引用，不改为 `item_id`。当前阶段同名物品未出现在任何配方中，无歧义；若后续出现配方引用同名物品的情况，再评估是否改为 `item_id`。
 
    `time` 记录页面 Time 行的数值，单位按页面原样记录，不解读、不换算。
 
@@ -209,7 +213,7 @@ medieval-dynasty-trade/
 
    每条记录使用 `review.status`（`pending` 或 `reviewed`）、`review.flags` 和 `review.note`。`flags` 可包含以下类型，具体问题写入 `note`：
 
-   - `missing`：用于计划定义的必需草稿字段 `item_name`、`base_price`、`source` 缺失，或配方正文完全未列出某个产物、该产物的 `outputs.quantity` 因此为 `null`；记录缺失字段名或产物数量，并在该产物所属物品的 `review.flags` 加 `missing`，不得以推测值补齐。物品描述未提及建筑时留空数组，不标记 `missing`。`weight` 不是必需字段，缺失不标记 `missing`；翻译状态也不属于草稿字段，不标记。
+   - `missing`：用于计划定义的必需草稿字段 `item_id`、`item_name`、`base_price`、`source` 缺失，或配方正文完全未列出某个产物、该产物的 `outputs.quantity` 因此为 `null`；记录缺失字段名或产物数量，并在该产物所属物品的 `review.flags` 加 `missing`，不得以推测值补齐。物品描述未提及建筑时留空数组，不标记 `missing`。`weight` 不是必需字段，缺失不标记 `missing`；翻译状态也不属于草稿字段，不标记。
    - `conflict`：`recipe_type` 为 `player_gather` 但 `buildings` 非空，或多个来源对同一字段给出不一致值；记录各来源及其对应值，保留差异供核对。
    - `special_case`：pindrop.gg 页面打开失败导致字段未确认、使用排除法推断而非直接读到的值，或其他无法直接归一的情况；在 note 中描述情况和来源依据。翻译状态不进入 review，翻译由 `name-map.json` 承担。
 
