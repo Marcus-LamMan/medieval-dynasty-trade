@@ -14,3 +14,6 @@ Thumbs.db
 
 # SQLite 数据库文件（不要提交实际数据）
 server/database.db
+
+# Raw scraped HTML, local only
+server/data/raw/
