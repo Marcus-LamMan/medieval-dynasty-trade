@@ -17,3 +17,7 @@ server/database.db
 
 # Raw scraped HTML, local only
 server/data/raw/
+
+# 脚本的审查输出, 可删除
+server/data/buildings-review.md
+server/data/unmatched-items.md
