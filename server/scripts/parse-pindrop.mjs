@@ -434,7 +434,7 @@ function main() {
   addMissingMadeByOutputs(items, recipesByDomId, byTitle);
   const { reviewRows, unmatchedRows } = extractBuildings(items, lists);
   const jsonItems = buildOutputItems(items, recipes);
-  const fullPath = path.join(outputDir, 'initial-items-full.json');
+  const fullPath = path.join(outputDir, 'initial-items-draft.json');
   const reviewPath = path.join(outputDir, 'buildings-review.md');
   const unmatchedPath = path.join(outputDir, 'unmatched-items.md');
   const unmatchedRecipesPath = path.join(outputDir, 'unmatched-recipes.md');
