@@ -173,6 +173,12 @@ medieval-dynasty-trade/
    }
    ```
 
+   `server/scripts/parse-pindrop.mjs` 另生成以下审查报告：
+
+   - `server/data/buildings-review.md`：逐物品记录描述原文、提取的 `buildings`、命中的模板及是否未命中模板。本地临时审查文件，已加入 `.gitignore`。
+   - `server/data/unmatched-items.md`：记录描述中未命中任何建筑白名单或设施黑名单名称的物品。本地临时审查文件，已加入 `.gitignore`。
+   - `server/data/unmatched-recipes.md`：记录产出名无法匹配 Items 页物品的孤立配方，作为审查记录纳入版本库。
+
    #### `recipes` 结构
 
    每条配方记录使用固定结构：`recipe_type`（必填字符串，取值为 `villager` 或 `player_gather`）、`ingredients`（数组，每项为 `{ "item_name": "英文原名", "quantity": 数值 }`）、`outputs`（数组，每项为 `{ "item_name": "英文原名", "quantity": 数值或 null }`）、`buildings`（数组，始终为空数组）、`tool`（字符串，可省略）、`tool_cost`（数值，可省略）、`time`（数值，可省略）、`skill_reward`（对象，可省略，结构 `{ "skill": "英文技能名", "value": 数值 }`）、`unlock_tech`（字符串，可省略）、`source_urls`（数组，至少包含物品页 URL）。配方材料和产物数量按 pindrop.gg 页面逐项记录。配方页成功打开时，其 URL 也加入 `source_urls`。
