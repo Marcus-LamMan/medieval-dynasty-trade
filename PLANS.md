@@ -173,7 +173,11 @@ medieval-dynasty-trade/
 
    #### `recipes` 结构
 
-   每条配方记录使用固定结构：`recipe_type`（必填字符串，取值为 `villager` 或 `player_gather`）、`ingredients`（数组，每项为 `{ "item_name": "英文原名", "quantity": 数值 }`）、`outputs`（数组，每项为 `{ "item_name": "英文原名", "quantity": 数值或 null }`）、`buildings`（数组，始终为空数组）、`tool`（字符串，可省略）、`tool_cost`（数值，可省略）、`unlock_tech`（字符串，可省略）、`source_urls`（数组，至少包含物品页 URL）。配方材料和产物数量按 pindrop.gg 页面逐项记录。配方页成功打开时，其 URL 也加入 `source_urls`。
+   每条配方记录使用固定结构：`recipe_type`（必填字符串，取值为 `villager` 或 `player_gather`）、`ingredients`（数组，每项为 `{ "item_name": "英文原名", "quantity": 数值 }`）、`outputs`（数组，每项为 `{ "item_name": "英文原名", "quantity": 数值或 null }`）、`buildings`（数组，始终为空数组）、`tool`（字符串，可省略）、`tool_cost`（数值，可省略）、`time`（数值，可省略）、`skill_reward`（对象，可省略，结构 `{ "skill": "英文技能名", "value": 数值 }`）、`unlock_tech`（字符串，可省略）、`source_urls`（数组，至少包含物品页 URL）。配方材料和产物数量按 pindrop.gg 页面逐项记录。配方页成功打开时，其 URL 也加入 `source_urls`。
+
+   `time` 记录页面 Time 行的数值，单位按页面原样记录，不解读、不换算。
+
+   `skill_reward` 记录页面 Skill reward 行的技能名和数值。无技能奖励时省略整个键，不写 `null`；若后续发现多技能奖励，再改为数组。
 
    `outputs.quantity` 按配方页记录：页面标题或正文标明 `(makes N)` 时填写 `N`；未标明 `(makes N)` 时默认填写 `1`。唯一例外是配方正文完全没有列出该产物，例如配方只写了 `2×Flax`、未列出 Flax Stalk；此时仍将该产物记录在 `outputs` 中，`quantity` 填 `null`，并在该产物所属物品的 `review.flags` 加 `missing`，在 `review.note` 写明配方正文未列出该产物及数量。
 
