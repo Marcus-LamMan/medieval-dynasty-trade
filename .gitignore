@@ -18,6 +18,6 @@ server/database.db
 # Raw scraped HTML, local only
 server/data/raw/
 
-# 脚本的审查输出, 可删除
+# Parser review reports (local only, regenerated on each run)
 server/data/buildings-review.md
 server/data/unmatched-items.md
